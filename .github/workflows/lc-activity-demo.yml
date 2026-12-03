@@ -1,0 +1,28 @@
+name: LCActivity demo guest app
+
+on:
+  push:
+    paths:
+      - 'Examples/LCActivityDemo/**'
+      - '.github/workflows/lc-activity-demo.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build unsigned demo IPA
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build
+        working-directory: Examples/LCActivityDemo
+        run: |
+          set -euo pipefail
+          APP=Payload/LCActivityDemo.app
+          mkdir -p "$APP"
+          xcrun --sdk iphoneos swiftc -parse-as-library -O -target arm64-apple-ios16.0 *.swift -o "$APP/LCActivityDemo"
+          cp Info.plist "$APP/"
+          zip -qr LCActivityDemo.ipa Payload
+      - uses: actions/upload-artifact@v7
+        with:
+          name: LCActivityDemo.ipa
+          path: Examples/LCActivityDemo/LCActivityDemo.ipa
