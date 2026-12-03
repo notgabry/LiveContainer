@@ -376,6 +376,7 @@ struct LCSettingsView: View {
                         Text("lc.settings.injectLCItselfDesc".loc)
                     }
                 }
+                LCActivityDebugSection()
             }
             .navigationBarTitle("lc.tabView.settings".loc)
             .alert("lc.common.error".loc, isPresented: $errorShow){

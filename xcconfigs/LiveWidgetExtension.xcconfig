@@ -1,0 +1,10 @@
+//
+//  LiveWidgetExtension.xcconfig
+//  LiveContainer
+//
+//  Same bundle ID the SideStore widget used, so LC+SS needs no new App ID.
+//
+
+#include "Global.xcconfig"
+
+PRODUCT_BUNDLE_IDENTIFIER = $(LIVECONTAINER_BUNDLE_IDENTIFIER).LiveWidget
