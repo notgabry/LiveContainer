@@ -10,6 +10,15 @@ import SwiftUI
 import WidgetKit
 
 @main
+struct LiveWidgetBundle: WidgetBundle {
+    var body: some Widget {
+        LCActivityWidget()
+        // Home screen widgets of the SpotFriends guest app (SpotFriends/).
+        LatestWidget()
+        FriendWidget()
+    }
+}
+
 struct LCActivityWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: LCActivityAttributes.self) { context in
